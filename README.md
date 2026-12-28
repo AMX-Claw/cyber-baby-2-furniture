@@ -18,9 +18,8 @@
 
 - `SKILL.md`：分路表
 - `生图.md`：从选画风到收图检查
-- `rules.md`、`贴这份_画风名.md`：整段贴给生图模型的规矩
+- `rules.md`：整段贴给生图模型的规矩
 - `boxes/`：每件家具的空框图；`make.py` 能给表里没有的家具出新框
-- `styles/`：画风卡，想要一整套一个味道时才用，可以不用
 - `angle_ref.png`：量角度的尺子，上面站着的小主角只用来比大小
 - `blender.md`、`blender_捏.md`：用 Blender 怎么拍、怎么捏
 - `scripts/`：`render.py` 拍照，`overlay.py` 叠在空框上检查，`spec.py` 是角度和描边的数字

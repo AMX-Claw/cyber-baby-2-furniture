@@ -67,6 +67,3 @@ os.makedirs('boxes',exist_ok=True)
 if len(sys.argv)>=5: v=(*map(int,sys.argv[2:5]),len(sys.argv)>5); print(frame(sys.argv[1],*v)); print(say(sys.argv[1],*v))
 else:
     ruler(); room(); [(frame(n,*v),print(say(n,*v))) for n,v in ITEMS.items()]
-    for f in glob.glob('styles/*.md'):
-        n=os.path.basename(f)[:-3]
-        if n!='自己写一张': open(f'贴这份_{n}.md','w').write(open('rules.md').read().rstrip()+'\n\n---\n\n'+open(f).read())
