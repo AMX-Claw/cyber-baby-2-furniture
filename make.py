@@ -5,10 +5,9 @@
 import glob, math, os, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
+from scripts.spec import DEG, INK, K, RISE, SIZE, edge, scale   # 角度、描边的数字都在那边
 ITEMS={'书架':(6,3,10,0),'五斗柜':(6,3,4,0),'沙发':(10,5,5,0),'小圆床':(9,9,5,1),'浴缸':(10,6,4,0),'洗手台':(5,4,5,0),'边柜':(5,3,4,0),'餐桌':(8,8,4,1),'椅子':(5,5,6,0),'衣帽架':(3,3,9,1),'台灯':(2,2,4,1),'玩具篮':(3,3,3,1),'盆栽':(2,2,3,1),'兔兔':(2,2,3,0),'星星抱枕':(2,1,2,0),'拖鞋':(3,2,1,0),'圆地毯':(12,12,0,1)}
-LINE=.057   # 描边多粗：一格的几成。12/24 量的：屋里顺眼的家具都在这上下，兔兔懒人沙发粗了一倍多，一眼不是一家的
-DEG=30   # 俯角，要跟娃屋 shell.js 的 PITCH 一样
-A=4; N=1024*A; K=math.sin(math.radians(DEG)); INK='#8f6148'
+A=4; N=SIZE*A
 def proj(S,CX,CY):
     V=S*math.sqrt(2)*math.cos(math.radians(DEG)); return lambda x,y,z:(CX+S*(x-z),CY+S*K*(x+z)-V*y)
 def ln(d,a,b,c,w): d.line([a,b],fill=c,width=int(w*A))
@@ -60,12 +59,10 @@ def room():   # 画风参考图的白模：一间摆好家具的餐厅，角度�
         else: box(d,P,5,1,6,0,x,z); box(d,P,5,4,2,0,x,z+1)
     chair(10.5,4,'z'); chair(4,10.5,'x'); cyl(13,13,.9,0,3.4); cyl(13,13,4,3.4,4); cyl(23.5,14,1,0,3); cyl(14.2,23.2,1.5,0,3)
     hero(im.resize((PW,PH),Image.LANCZOS),19,19).save('画风图白模_餐厅.png')
-def scale(w,dp,h): return 760/max(w+dp,K*(w+dp)+math.sqrt(2)*math.cos(math.radians(DEG))*h)   # 1024 的图里一格多少像素
-def edge(w,dp,h): return max(2,round(scale(w,dp,h)*LINE*2)/2)
 def say(n,w,dp,h,rnd): return f'画：{n}，宽{w}格 深{dp}格 高{h}格，描边 {edge(w,dp,h):g} 像素'
 def frame(n,w,dp,h,rnd):
-    vs=math.sqrt(2)*math.cos(math.radians(DEG)); S=scale(w,dp,h)*A; P=proj(S,N/2-S*(w-dp)/2,N/2-(S*K*(w+dp)-S*vs*h)/2)
-    im=Image.new('RGBA',(N,N),(0,0,0,0)); box(ImageDraw.Draw(im),P,w,dp,h,rnd,edge=edge(w,dp,h)); f=f'boxes/{n}_宽{w}深{dp}高{h}.png'; im.resize((1024,1024),Image.LANCZOS).save(f); return f
+    S=scale(w,dp,h)*A; P=proj(S,N/2-S*(w-dp)/2,N/2-(S*K*(w+dp)-S*RISE*h)/2)
+    im=Image.new('RGBA',(N,N),(0,0,0,0)); box(ImageDraw.Draw(im),P,w,dp,h,rnd,edge=edge(w,dp,h)); f=f'boxes/{n}_宽{w}深{dp}高{h}.png'; im.resize((SIZE,SIZE),Image.LANCZOS).save(f); return f
 os.makedirs('boxes',exist_ok=True)
 if len(sys.argv)>=5: v=(*map(int,sys.argv[2:5]),len(sys.argv)>5); print(frame(sys.argv[1],*v)); print(say(sys.argv[1],*v))
 else:
