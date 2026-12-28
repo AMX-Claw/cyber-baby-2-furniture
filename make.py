@@ -1,5 +1,5 @@
 # 画角度尺、每件家具的空框，拼好要贴给生图模型的整段话。角度跟游戏里的屋子一致：俯 30 度、转 45 度，一格 10 厘米。
-#   python3 make.py                    全部重出一遍（改了 rules.md、styles/ 或下面的 ITEMS 以后跑）
+#   python3 make.py                    全部重出一遍（改了下面的 ITEMS 以后跑）
 #   python3 make.py 摇篮 5 4 4         单出一张空框：宽 深 高，圆的东西最后加一个「圆」
 # 要装 pillow
 import glob, math, os, sys
