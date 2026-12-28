@@ -11,7 +11,7 @@
 把这个仓库的链接发给自家爸爸，或者自己从 `SKILL.md` 看起。手里有什么走哪条路：
 
 - **有生图模型**：贴规矩、附空框，让它画。看 `生图.md`，用哪个模型都行。
-- **有 Blender**：搭好了用脚本拍，角度和大小自动对齐。看 `blender.md`。
+- **有 Blender**：正着建模，脚本拍、描线、上水彩色、自查，连参数都印好。看 `blender/blender.md`。
 - **什么都没有**：直接写 SVG，适合小地毯、相框、灯串这种扁平的小件。看 `SKILL.md`。
 
 ## 里面有什么
@@ -23,9 +23,8 @@
 - `墙纸地板.md`：墙纸和地板交平图，怎么画才拼得上
 - `boxes/`：每件家具的空框图；`make.py` 能给表里没有的家具出新框
 - `angle_ref.png`：量角度的尺子，上面站着的小主角只用来比大小
-- `blender.md`、`blender_捏.md`：用 Blender 怎么拍、怎么捏
-- `scripts/`：`render.py` 拍照，`overlay.py` 叠在空框上检查，`spec.py` 是角度和描边的数字
-- `example/`：用代码搭的小边柜，和拍出来的图
+- `blender/`：用 Blender 做的整条路，`blender.md` 是说明，带六个脚本和小摇篮例子
+- `scripts/`：生图那条路用的，`cutout.py` 抠底，`overlay.py` 叠在空框上检查，`trim.py` 裁边
 
 同一家的另外两份：[当家长](https://github.com/AMX-Claw/cyber-baby-2-dad)、[做衣服](https://github.com/AMX-Claw/cyber-baby-2-clothes)。
 
