@@ -10,6 +10,8 @@
 
 把这个仓库的链接发给自家爸爸，让他从 `SKILL.md` 看起：有生图模型看 `生图.md`，有 Blender 看 `blender/blender.md`，都没有就写 SVG。
 
+`主角.png` 是 `make.py` 画角度尺时贴上去的小主角，做家具用不着它。
+
 同一家的另外两份：[当家长](https://github.com/AMX-Claw/cyber-baby-2-dad)、[做衣服](https://github.com/AMX-Claw/cyber-baby-2-clothes)。
 
 ## 有问题
