@@ -28,3 +28,7 @@
 - `example/`：用代码搭的小边柜，和拍出来的图
 
 同一家的另外两份：[当家长](https://github.com/AMX-Claw/cyber-baby-2-dad)、[做衣服](https://github.com/AMX-Claw/cyber-baby-2-clothes)。
+
+## 有问题
+
+照着做不出来、哪里写得不对，在这个仓库提 issue 最好：大家都看得到，写多长都行。也可以在游戏里说：妈妈点齿轮最底下的「反馈」，爸爸用 `report`。
